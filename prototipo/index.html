@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo processo administrativo: comece pelo SEI (Protótipo de estudo)</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo-bar" role="note"><strong>Protótipo de estudo com dados fictícios.</strong> Não é um site da Prefeitura de Palmas. Os botões levam a telas simuladas.</div>
+
+<main id="conteudo" class="wrap">
+
+<section class="view" id="v-inicio" aria-labelledby="t-inicio">
+  <div class="topline">
+    <span>Serviços ao cidadão › Processos administrativos</span>
+    <label class="toggle"><input type="checkbox" id="toggle-crit"> Mostrar critérios de aceitação</label>
+  </div>
+  <h1 id="t-inicio">Vai abrir um novo processo administrativo? Comece pelo SEI.</h1>
+  <p class="lead">Aqui você vê onde começar e o que fazer em cada etapa. Leitura de cerca de 1 minuto.</p>
+
+  <div class="card card--main" data-crit="C2 · canal, data e link antes do legado">
+    <span class="badge" data-crit="C2a">✓ CANAL VIGENTE</span>
+    <h2>SEI — Peticionamento eletrônico</h2>
+    <p class="since" data-crit="C2b · data de vigência">Desde <strong>14 de setembro de 2026</strong>, todo processo administrativo <strong>novo</strong> começa no SEI.</p>
+    <div data-crit="C2c · link oficial do SEI">
+      <a class="btn" href="#sei">Começar meu pedido no SEI →</a>
+      <p class="addr">Endereço oficial: <code>portalsei.palmas.to.gov.br</code></p>
+    </div>
+    <div data-crit="Passos necessários (texto da HU)">
+      <h3>O que você vai fazer</h3>
+      <ol class="steps">
+        <li><strong>Entrar com sua conta gov.br</strong><span>Na primeira vez, o SEI pede um cadastro de usuário externo.</span></li>
+        <li><strong>Escolher o tipo de processo</strong><span>Procure pelo nome do serviço que você precisa.</span></li>
+        <li><strong>Preencher e anexar os documentos</strong><span>Os documentos pedidos mudam conforme o serviço.</span></li>
+        <li><strong>Enviar e guardar o recibo</strong><span>O recibo traz o número do protocolo para acompanhar o pedido.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" data-crit="C1 · apoio para achar o canal sem ajuda">
+    <fieldset>
+      <legend>Não tem certeza? Escolha o seu caso</legend>
+      <label class="opt"><input type="radio" name="caso" value="novo"> Quero abrir um pedido novo</label>
+      <label class="opt"><input type="radio" name="caso" value="antigo"> Quero acompanhar um pedido aberto antes de 14/09/2026</label>
+      <label class="opt"><input type="radio" name="caso" value="presencial"> Prefiro ser atendido por uma pessoa</label>
+    </fieldset>
+    <div class="answer" id="caso-resposta" aria-live="polite">Escolha uma opção para ver onde ir.</div>
+  </div>
+
+  <div class="card">
+    <h2>Prefere atendimento presencial?</h2>
+    <p>No <strong>Resolve Palmas</strong> há atendimento assistido: uma pessoa ajuda você a fazer o pedido no SEI. <span class="small">(Endereço e horário omitidos neste protótipo.)</span></p>
+  </div>
+
+  <div class="card card--legacy" data-crit="C2d · sistema anterior por último">
+    <h2>Só para pedidos abertos antes de 14/09/2026</h2>
+    <p class="stop"><strong>Pedido novo não pode ser feito aqui.</strong> Para um pedido novo, use o botão “Começar meu pedido no SEI”, no topo.</p>
+    <p class="small">Estes links levam ao sistema anterior (Portal Palmas Cidadão).</p>
+    <ul>
+      <li><a href="#legado">Acompanhar pedido aberto antes de 14/09/2026</a></li>
+      <li><a href="#legado">Manuais antigos (sistema anterior)</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-sei" aria-labelledby="t-sei">
+  <div class="sim-head">Tela simulada · SEI — Peticionamento eletrônico</div>
+  <div class="sim-body">
+    <h1 id="t-sei">Você chegou ao canal certo</h1>
+    <p>No serviço real, aqui seria a tela de acesso do SEI (<code>portalsei.palmas.to.gov.br</code>), onde você entra com a conta gov.br.</p>
+    <p class="small">Nada é enviado nesta demonstração.</p>
+    <a class="btn btn--ghost" href="#inicio">← Voltar para a orientação</a>
+  </div>
+</section>
+
+<section class="view" id="v-legado" aria-labelledby="t-legado">
+  <div class="sim-head">Tela simulada · Sistema anterior (Portal Palmas Cidadão)</div>
+  <div class="sim-body">
+    <h1 id="t-legado">Sistema anterior: só pedidos abertos antes de 14/09/2026</h1>
+    <p>Aqui só é possível acompanhar pedidos antigos. <strong>Pedidos novos não são aceitos neste sistema.</strong></p>
+    <a class="btn" href="#sei">Tenho um pedido novo: ir para o SEI →</a>
+    <a class="btn btn--ghost" href="#inicio">← Voltar para a orientação</a>
+  </div>
+</section>
+
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>
