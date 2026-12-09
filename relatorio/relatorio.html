@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atividade Chefão — Guilherme de Siqueira Abreu</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1b2430; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 4pt; color: #0b3a57; }
+  .sub { color: #56616f; font-size: 11pt; margin: 0 0 12pt; }
+  h2 { font-size: 14pt; color: #0b3a57; border-bottom: 2px solid #0b5c8a; padding-bottom: 3pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; color: #0b5c8a; margin: 12pt 0 5pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.8pt; }
+  th, td { border: 1px solid #cdd5de; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #0b3a57; color: #fff; font-weight: 600; }
+  tr { break-inside: avoid; }
+  .meta td:first-child { width: 32%; background: #eef3f7; font-weight: 600; }
+  .story { border: 2px solid #0b5c8a; border-radius: 6px; padding: 9pt 12pt; font-weight: 600; margin: 4pt 0 10pt; background: #f3f8fb; }
+  .quote { border-left: 4px solid #0b5c8a; background: #f4f6f8; padding: 8pt 12pt; margin: 4pt 0 10pt; }
+  .note { background: #fff4d6; border: 1px solid #e3b341; border-radius: 6px; padding: 8pt 12pt; margin: 8pt 0 10pt; }
+  .concl { border: 2px solid #0b3a57; background: #eef3f7; border-radius: 6px; padding: 10pt 13pt; }
+  ul { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 2pt 0; }
+  figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+  figure img { border: 1px solid #cdd5de; border-radius: 4px; }
+  figcaption { font-size: 8.8pt; color: #56616f; margin-top: 4pt; }
+  .figs { display: flex; gap: 14pt; justify-content: center; align-items: flex-start; }
+  .small { font-size: 8.8pt; color: #56616f; }
+  .ok { color: #1f7a4d; font-weight: 700; }
+  a { color: #0b5c8a; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Atividade Chefão<br>Da história de usuário ao uso real</h1>
+<p class="sub">Trilha C (modo treino) · Portal Palmas Cidadão / SEI</p>
+
+<table class="meta">
+  <tr><td>Aluno</td><td>Guilherme de Siqueira Abreu</td></tr>
+  <tr><td>Matrícula</td><td>FC20240162</td></tr>
+  <tr><td>Trilha</td><td>C: sem acesso ao serviço real, com dados fictícios. O “para” da história é entregue como plano de medição.</td></tr>
+  <tr><td>Processo</td><td>Orientação para abrir um novo processo administrativo depois da mudança para o SEI (14/09/2026)</td></tr>
+  <tr><td>Repositório</td><td><a href="https://github.com/guilhermeabreeu6/chef-o-trabalho">github.com/guilhermeabreeu6/chef-o-trabalho</a></td></tr>
+  <tr><td>Protótipo (HTML)</td><td><a href="https://guilhermeabreeu6.github.io/chef-o-trabalho/prototipo/">guilhermeabreeu6.github.io/chef-o-trabalho/prototipo/</a></td></tr>
+  <tr><td>MVP de demonstração</td><td><a href="https://guilhermeabreeu6.github.io/chef-o-trabalho/mvp/">guilhermeabreeu6.github.io/chef-o-trabalho/mvp/</a></td></tr>
+</table>
+
+<h3>História mínima (HU1, mantida das Lições 03 e 04)</h3>
+<div class="story">“Como pessoa que precisa iniciar um serviço administrativo, quero identificar o canal vigente e os passos necessários, para encaminhar meu pedido sem começar no fluxo errado.”</div>
+
+<p><strong>Critérios de aceitação da HU1</strong></p>
+<ul>
+  <li><strong>C1</strong>: em teste com participantes que não conhecem o serviço, a maioria identifica sem ajuda o canal para abrir um novo processo administrativo (meta original: 4 de 5).</li>
+  <li><strong>C2</strong>: na página de orientação, o canal vigente, a data de vigência e o link oficial do SEI aparecem antes dos links do sistema legado, no computador e no celular.</li>
+</ul>
+
+<div class="note"><strong>Origem dos dados.</strong> Os resultados das seções 2, 4 e 5 vêm do teste que fiz com 3 pessoas usando celular, identificadas só por código (P1 a P3). Nenhum número foi estimado.</div>
+
+<h2>1. Do critério à tela</h2>
+<p>O protótipo tem a caixa <strong>“Mostrar critérios de aceitação”</strong>. Com ela marcada, cada elemento que atende a um critério ganha um contorno tracejado e uma etiqueta com o nome do critério. Todo o conteúdo é de demonstração: a faixa amarela no topo avisa que a página não é da Prefeitura, os botões abrem telas simuladas e nenhum dado pessoal é pedido.</p>
+
+<table>
+  <tr><th style="width:28%">Critério</th><th>Onde está no protótipo</th></tr>
+  <tr><td>C2a · canal vigente</td><td>Selo <strong>“✓ CANAL VIGENTE”</strong> e título <strong>“SEI — Peticionamento eletrônico”</strong>, no primeiro bloco, logo abaixo do título da página “Vai abrir um novo processo administrativo? Comece pelo SEI.”</td></tr>
+  <tr><td>C2b · data de vigência</td><td>Frase <strong>“Desde 14 de setembro de 2026, todo processo administrativo novo começa no SEI.”</strong></td></tr>
+  <tr><td>C2c · link oficial do SEI</td><td>Botão <strong>“Começar meu pedido no SEI →”</strong>, com o endereço oficial escrito logo abaixo (portalsei.palmas.to.gov.br). No protótipo, o botão abre uma tela simulada.</td></tr>
+  <tr><td>C2d · antes do legado</td><td>Os links do sistema anterior ficam no último bloco da página, sob o título <strong>“Só para pedidos abertos antes de 14/09/2026”</strong> e o aviso <strong>“Pedido novo não pode ser feito aqui”</strong>. O layout tem uma coluna só, então a ordem é a mesma no computador e no celular.</td></tr>
+  <tr><td>“passos necessários” (texto da HU)</td><td>Lista <strong>“O que você vai fazer”</strong>: 1. entrar com a conta gov.br; 2. escolher o tipo de processo; 3. preencher e anexar os documentos; 4. enviar e guardar o recibo.</td></tr>
+  <tr><td>C1 · achar o canal sem ajuda</td><td>Todo o bloco acima, mais o seletor <strong>“Não tem certeza? Escolha o seu caso”</strong> (pedido novo, pedido antigo ou atendimento presencial), que diz para onde ir em cada caso. O C1 só se comprova no teste da seção 2.</td></tr>
+</table>
+
+<figure>
+  <div class="figs">
+    <img src="img/proto-crit-a.png" style="width:58mm">
+    <img src="img/proto-crit-b.png" style="width:58mm">
+  </div>
+  <figcaption>Figura 1: protótipo no celular com “Mostrar critérios de aceitação” ligado, dividido em duas partes (à esquerda o topo da página, à direita a continuação). Dados fictícios.</figcaption>
+</figure>
+
+<h2 class="pb">2. Teste da tarefa com 3 pessoas</h2>
+<p><strong>Tarefa dada, sem dizer onde clicar:</strong></p>
+<div class="quote">“Imagine que você precisa abrir um pedido novo na Prefeitura. Usando esta página, me mostre por onde você começaria e me diga em qual sistema o pedido vai ser feito.”</div>
+<p><strong>Como conduzi:</strong> expliquei que quem estava sendo testada era a página, e não a pessoa; avisei que ela podia desistir a qualquer momento; não coletei nome, CPF, e-mail nem foto. Depois de dar a tarefa, fiquei em silêncio e só anotei. <strong>Sucesso</strong> = tocar em “Começar meu pedido no SEI” (ou responder “SEI”) sem nenhuma ajuda. Quem precisou de ajuda <strong>não conta como sucesso</strong>.</p>
+
+<table>
+  <tr><th>Código</th><th>Aparelho</th><th>Concluiu sozinho?</th><th>Precisou de ajuda? Qual?</th><th>Onde travou</th></tr>
+  <tr><td>P1</td><td>Celular</td><td><strong>Sim</strong></td><td>Não</td><td>—</td></tr>
+  <tr><td>P2</td><td>Celular</td><td><strong>Sim</strong></td><td>Não</td><td>—</td></tr>
+  <tr><td>P3</td><td>Celular</td><td><strong>Não</strong> (não conta como sucesso)</td><td>Sim. Precisou ser reorientado(a) para o canal certo.</td><td>Tocou no link do sistema anterior, no fim da página, em vez do botão do SEI.</td></tr>
+  <tr><td colspan="5"><strong>Resultado: 2 de 3 pessoas concluíram sozinhas</strong> (P1 e P2). P3 não concluiu sem ajuda e por isso não conta como sucesso. <strong>Recusas:</strong> nenhuma. Todas as pessoas convidadas aceitaram participar.</td></tr>
+</table>
+
+<p><strong>Leitura do C1.</strong> 2 de 3 é maioria, então o C1 foi atendido nesta amostra. Com só 3 pessoas, porém, não dá para dizer que a meta original (4 de 5) seria atingida, e o erro de P3 mostra um ponto fraco real da página.</p>
+
+<h3>Verificação própria: teclado, foco e zoom de 200%</h3>
+<p>Fiz estas checagens no MVP com o Chrome, simulando as teclas pelo DevTools.</p>
+<table>
+  <tr><th style="width:17%">Checagem</th><th>Como foi feita e o que aconteceu</th><th style="width:12%">Resultado</th></tr>
+  <tr><td>Só teclado</td><td>Tab do topo ao fim: “Pular para o conteúdo”, botão do SEI, seletor de casos, os dois links do sistema anterior. As setas trocam a opção do seletor e a resposta muda junto. Enter no botão do SEI abre a tela simulada e o foco vai para o título dela.</td><td class="ok">Ok</td></tr>
+  <tr><td>Foco visível</td><td>Todos os elementos focados ganham contorno azul de 3 px.</td><td class="ok">Ok</td></tr>
+  <tr><td>Zoom de 200%</td><td>Largura equivalente a 200% numa tela de 1280 px (640 px) e também 320 px: não há rolagem para o lado, nada some, e o canal e o botão do SEI continuam antes do bloco do sistema anterior.</td><td class="ok">Ok</td></tr>
+</table>
+
+<h3>O que mudou por causa do teste</h3>
+<p>P3 foi direto ao link do sistema anterior. Para reduzir esse erro, a versão publicada da página tem quatro mudanças, no protótipo e no MVP:</p>
+<ul>
+  <li>o bloco do fim passou a se chamar <strong>“Só para pedidos abertos antes de 14/09/2026”</strong>, e não mais apenas “Sistema anterior”;</li>
+  <li>logo abaixo do título entrou o aviso <strong>“Pedido novo não pode ser feito aqui”</strong>, que manda a pessoa para o botão do SEI no topo;</li>
+  <li>os links agora dizem a data (“Acompanhar pedido aberto antes de 14/09/2026”);</li>
+  <li>a tela do sistema anterior ganhou o botão <strong>“Tenho um pedido novo: ir para o SEI →”</strong>, para quem chegar lá por engano voltar ao canal certo (Figura 3).</li>
+</ul>
+<p><strong>Essas mudanças ainda não foram testadas com outras pessoas.</strong> Não sei se elas evitam o erro de P3; isso pede uma nova rodada de teste.</p>
+
+<div class="figs">
+  <figure>
+    <img src="img/mvp.png" style="width:56mm">
+    <figcaption>Figura 2: MVP de demonstração no celular,<br>sem o modo de critérios (dados fictícios).</figcaption>
+  </figure>
+  <figure>
+    <img src="img/legado.png" style="width:56mm">
+    <figcaption>Figura 3: tela simulada do sistema anterior,<br>com o botão de volta para o SEI.</figcaption>
+  </figure>
+</div>
+
+<h2>3. MVP publicado (versão de demonstração)</h2>
+<p><strong>Link:</strong> <a href="https://guilhermeabreeu6.github.io/chef-o-trabalho/mvp/">guilhermeabreeu6.github.io/chef-o-trabalho/mvp/</a></p>
+<p>O MVP tem só o que a HU1 pede:</p>
+<ul>
+  <li>o canal vigente, a data de vigência e o botão com o endereço oficial do SEI, no topo;</li>
+  <li>os 4 passos necessários;</li>
+  <li>o seletor “Escolha o seu caso” e o aviso de atendimento presencial no Resolve Palmas;</li>
+  <li>os links do sistema anterior, por último.</li>
+</ul>
+<p><strong>Deixei de fora de propósito:</strong> o modo “Mostrar critérios” (só serve para o teste), a lista de documentos por serviço (é assunto da HU2), recibo e acompanhamento (HU3), login, formulário e qualquer coleta de dados. Nada é enviado.</p>
+<p class="small">Código no GitHub (<a href="https://github.com/guilhermeabreeu6/chef-o-trabalho">guilhermeabreeu6/chef-o-trabalho</a>), publicado com GitHub Pages e acesso público. Página inicial com os dois links: guilhermeabreeu6.github.io/chef-o-trabalho/</p>
+
+<h2>4. Medida do “para”: plano de medição</h2>
+<p>O “para” da HU1 é <em>encaminhar o pedido sem começar no fluxo errado</em>. Na Trilha C ele não é medido no serviço real; em vez disso, entrego este plano.</p>
+<table>
+  <tr><th style="width:24%">Item</th><th>Definição</th></tr>
+  <tr><td>Medida (fração)</td><td><strong>Pessoas que começaram um pedido novo pelo canal errado ou precisaram ser reorientadas, dividido por todas as que tentaram abrir um pedido novo</strong> no período.</td></tr>
+  <tr><td>Como contar no serviço real</td><td>Duas fontes, sem identificar ninguém: (a) no Resolve Palmas, marcar um tique em cada atendimento de “pedido novo” em que a pessoa chegou pelo portal antigo ou perguntou onde fazer o pedido; (b) no portal antigo, contar os acessos à tela de nova solicitação feitos por quem depois abriu o pedido no SEI.</td></tr>
+  <tr><td>Antes</td><td>Duas semanas com a página atual: <em>a colher no serviço real (__ reorientados de __ pedidos novos)</em>. Esse número não existe hoje nas fontes públicas, por isso precisa ser colhido antes de trocar a página.</td></tr>
+  <tr><td>Depois</td><td>Duas semanas com a página do MVP no lugar da atual, contando do mesmo jeito: <em>a colher no serviço real (__ de __)</em>.</td></tr>
+  <tr><td>Prévia no modo treino</td><td>No teste da seção 2, <strong>1 de 3 pessoas</strong> não achou o canal sozinha. Serve só como sinal, não como resultado.</td></tr>
+  <tr><td>Limite</td><td>Mesmo com antes e depois, o número não prova que o pedido foi concluído nem que a pessoa entendeu quais documentos enviar (HU2). Duas semanas podem cair numa época de mais ou menos procura. Quem vai ao atendimento presencial não representa quem desiste sozinho em casa. E 3 pessoas num teste não representam o público da cidade.</td></tr>
+</table>
+
+<h2>5. Devolutiva ao parceiro</h2>
+<div class="quote">“Fizemos uma página de orientação que mostra logo no início que, desde 14/09/2026, pedidos novos começam no SEI, com o link oficial e os 4 passos. Testamos com 3 pessoas no celular: 2 acharam o canal certo sem ajuda e 1 foi para o sistema antigo. Depois disso, deixamos mais claro que o bloco do sistema antigo serve só para pedidos anteriores a 14/09/2026, mas essa mudança ainda não foi testada. Como o teste usou dados fictícios, ainda não sabemos se a página reduz o número de pessoas que chegam pelo portal antigo. Para saber, propomos contar os reorientados no Resolve Palmas por duas semanas antes e duas depois da troca. A página e a contagem ficam a cargo de um(a) servidor(a) de cargo operacional da equipe que mantém o conteúdo do Portal Palmas Cidadão.”</div>
+<p class="small">O responsável aparece só pelo cargo, sem nome, e precisa ser confirmado com o parceiro, já que não houve contato com o serviço real.</p>
+
+<h2>Cuidados com as pessoas</h2>
+<ul>
+  <li>Participantes identificados só por código (P1, P2, P3). Nenhum nome, contato ou foto aparece no relato.</li>
+  <li>As capturas de tela são só do protótipo e do MVP, com dados fictícios.</li>
+  <li>A participação foi voluntária, com aviso de que a pessoa podia desistir. Ninguém recusou o convite.</li>
+</ul>
+
+<h2>Conclusão</h2>
+<div class="concl">
+  <p>O que mais aprendi nesta disciplina é que construir é a última parte. Antes, preciso saber o que a pessoa quer conseguir fazer e como vou saber se ela conseguiu. A página que fiz cumpre todos os critérios da HU1 e, mesmo assim, uma das três pessoas foi para o sistema errado. Sem o teste pela tarefa eu teria entregue a página achando que estava pronta.</p>
+  <p style="margin:0">Por isso o teste, o plano de antes e depois e os limites do resultado fazem parte da entrega, e não são um extra. Também aprendi a separar o que observei do que ainda é hipótese (como a correção feita depois do teste) e a deixar claro quem cuida da solução quando o projeto acabar.</p>
+</div>
+
+</body>
+</html>
